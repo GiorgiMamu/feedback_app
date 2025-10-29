@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}all feedback{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">feedbacks</h2>
+
+    {% if feedbacks %}
+        <div class="row g-4">
+            {% for fb in feedbacks %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-{{ 'success' if fb.feedback_type == 'positive'
+                     else 'warning' if fb.feedback_type == 'neutral' else 'danger' }} border-start border-5">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title mb-0">{{ fb.name }}</h5>
+                                <span class="badge bg-{{ 'success' if fb.feedback_type == 'positive'
+                                else 'warning' if fb.feedback_type == 'neutral' else 'danger' }}">
+                                    {% if fb.feedback_type == 'positive' %}
+                                        Positive
+                                    {% elif fb.feedback_type == 'neutral' %}
+                                        Neutral
+                                    {% else %}
+                                        Negative
+                                    {% endif %}
+                                </span>
+                            </div>
+                            <p class="card-subtitle mb-3 text-muted small">{{ fb.email }}</p>
+                            <p class="card-text">{{ fb.feedback }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center" role="alert">
+            <h4>no feedbacks yet</h4>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
